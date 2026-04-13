@@ -1,0 +1,51 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..1bf81d062eeff7eb720bd93e3cea79a9a88a3197
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,41 @@
++# Q&A Chatbot using RAG
++
++This repository contains a simple Retrieval-Augmented Generation (RAG) style Q&A chatbot implemented in Python.
++
++## What it does
++
++1. Loads text files from `data/`.
++2. Splits content into chunks.
++3. Retrieves the most relevant chunks for a user question using keyword-overlap scoring.
++4. Produces an answer grounded in those retrieved chunks.
++
++The default answer generator is extractive (no external API needed), so it works offline.
++
++## Quickstart
++
++```bash
++python3 rag_chatbot.py --data-dir data
++```
++
++Then type questions in the prompt.
++
++## Optional flags
++
++- `--top-k`: number of chunks to retrieve (default: `3`)
++- `--chunk-size`: chunk size in words (default: `120`)
++- `--chunk-overlap`: overlap in words between chunks (default: `30`)
++
++Example:
++
++```bash
++python3 rag_chatbot.py --data-dir data --top-k 4 --chunk-size 100 --chunk-overlap 20
++```
++
++## Add your own knowledge
++
++Drop one or more `.txt` files into `data/` and restart the chatbot.
++
++## Notes
++
++- This is a lightweight educational implementation of RAG.
++- For production, replace retrieval with embeddings/vector DB and use an LLM API for generation.
+ 
+EOF
+)
